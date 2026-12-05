@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OROSH Explorer · Balcony Nature Lab (Static Mockup)</title>
+<meta name="description" content="OROSH Explorer: scan the QR on your OROSH birdhouse and turn your balcony into a nature lab. Round 1 static frontend mockup for Aethermind 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g900:#1f3a1a; --g700:#3d6b2c; --g600:#5a8f3c; --g500:#76ad4f; --g300:#b9dca0; --g100:#e9f5df; --g50:#f4faef;
+  --ink:#1d2419; --mute:#6b7766; --line:#e3eadc; --card:#ffffff; --bg:#eef4e8;
+  --sun:#f2b33d; --berry:#c85a7c; --sky:#4f8fc9;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Outfit','Hind Siliguri',system-ui,sans-serif;color:var(--ink);background:radial-gradient(1200px 700px at 70% 10%,#f7fbf2 0%,var(--bg) 55%,#e2ecd8 100%);-webkit-font-smoothing:antialiased}
+.bn{font-family:'Hind Siliguri',sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+
+/* ---------- desktop shell ---------- */
+.shell{min-height:100%;display:flex;align-items:center;justify-content:center;gap:56px;padding:32px}
+.side{max-width:340px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.18em;color:var(--g700);font-size:15px}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--g600);display:grid;place-items:center}
+.side h1{font-size:34px;line-height:1.1;margin:18px 0 10px;font-weight:600;letter-spacing:-.02em}
+.side p{color:var(--mute);line-height:1.55;font-size:15px}
+.tag{display:inline-block;margin-top:14px;font-size:12px;padding:6px 10px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--mute)}
+.jump{margin-top:22px;display:grid;gap:6px}
+.jump button{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:12px;font-size:14px;color:var(--ink);transition:.15s}
+.jump button span{width:22px;height:22px;border-radius:7px;background:var(--g100);color:var(--g700);display:grid;place-items:center;font-size:11px;font-weight:600}
+.jump button:hover,.jump button.on{background:#fff;box-shadow:0 1px 0 var(--line)}
+.jump button.on span{background:var(--g600);color:#fff}
+
+/* ---------- phone ---------- */
+.phone{width:390px;height:812px;border-radius:52px;background:#111;padding:11px;box-shadow:0 40px 80px -30px rgba(31,58,26,.45),0 0 0 2px #2a2a2a inset;flex-shrink:0;position:relative}
+.screen{width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--g50);position:relative;display:flex;flex-direction:column}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:118px;height:33px;border-radius:20px;background:#111;z-index:30}
+.status{height:50px;flex-shrink:0;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 8px;font-size:14px;font-weight:600;z-index:20}
+.status .ic{display:flex;gap:5px;align-items:center}
+.view{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:6px 18px 110px;animation:fade .28s ease}
+.view::-webkit-scrollbar{display:none}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hidden{display:none!important}
+
+@media (max-width:860px){
+  .side{display:none}
+  .shell{padding:0;display:block}
+  .phone{width:100%;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}
+  .screen{border-radius:0}
+  .notch{display:none}
+  .status{height:12px;padding:0;visibility:hidden}
+}
+
+/* ---------- shared ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;margin:4px 0 16px}
+.top h2{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.round{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 0 var(--line)}
+.card{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:0 1px 0 var(--line),0 10px 24px -18px rgba(31,58,26,.25)}
+.lbl{font-size:12px;color:var(--mute);letter-spacing:.02em}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 10px}
+.sec h3{font-size:17px;font-weight:600}
+.sec a{font-size:13px;color:var(--g700);padding:6px 12px;background:#fff;border-radius:99px;box-shadow:0 1px 0 var(--line)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:5px 10px;border-radius:99px;background:var(--g100);color:var(--g700);font-weight:500}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border-radius:18px;background:var(--g600);color:#fff;font-weight:600;font-size:16px;box-shadow:0 10px 20px -10px var(--g600)}
+.btn.ghost{background:#fff;color:var(--g700);box-shadow:0 1px 0 var(--line)}
+.bar{height:8px;border-radius:9px;background:var(--g100);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--g500),var(--g600))}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+
+/* ---------- nav ---------- */
+.nav{position:absolute;left:14px;right:14px;bottom:18px;height:68px;border-radius:26px;background:#fff;display:flex;align-items:center;justify-content:space-around;box-shadow:0 14px 30px -14px rgba(31,58,26,.35);z-index:25;padding:0 8px}
+.nav button{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;color:#8a9585;transition:.15s;position:relative}
+.nav button.on{background:var(--g600);color:#fff;width:74px}
+.nav .cam{width:58px;height:58px;border-radius:50%;background:var(--g900);color:#fff;margin-top:-26px;box-shadow:0 10px 20px -6px rgba(31,58,26,.6)}
+.nav .cam.on{width:58px;background:var(--g600)}
+
+/* ---------- welcome ---------- */
+.welcome{padding-bottom:30px}
+.hero{margin:0 -18px;height:290px;background:linear-gradient(180deg,#e7f3dc,#f4faef);position:relative;overflow:hidden}
+.ailabel{position:absolute;right:10px;bottom:8px;font-size:10px;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.85);color:#4a5546;z-index:3}
+.hero img{width:125%;margin-left:-12%;margin-top:-10px;mix-blend-mode:multiply}
+.scanned{position:absolute;top:14px;left:18px;right:18px;display:flex;justify-content:space-between}
+.welcome h1{font-size:30px;line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:18px 0 8px}
+.welcome .bnsub{color:var(--g700);font-size:16px;margin-bottom:8px}
+.welcome p{color:var(--mute);line-height:1.5;font-size:15px}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}
+.who button{background:#fff;border-radius:16px;padding:14px 6px;text-align:center;font-size:13px;box-shadow:0 1px 0 var(--line);border:2px solid transparent}
+.who button.on{border-color:var(--g600);background:var(--g100)}
+.who b{display:block;font-size:22px;margin-bottom:4px}
+.lang{display:flex;background:#fff;border-radius:99px;padding:3px;box-shadow:0 1px 0 var(--line)}
+.lang button{padding:5px 11px;border-radius:99px;font-size:12px}
+.lang button.on{background:var(--g600);color:#fff}
+
+/* ---------- home ---------- */
+.hello h2{font-size:24px;font-weight:600}
+.hello small{color:var(--mute);font-size:13px}
+.xp{background:linear-gradient(135deg,var(--g700),var(--g600));color:#fff;border-radius:var(--r);padding:18px;position:relative;overflow:hidden}
+.xp:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.08)}
+.xp .bar{background:rgba(255,255,255,.2);margin:12px 0 8px}
+.xp .bar i{background:#fff}
+.xp .lvl{font-size:13px;opacity:.85}
+.xp h4{font-size:20px;font-weight:600;margin-top:2px}
+.streak{display:flex;gap:6px;margin-top:14px}
+.streak span{flex:1;height:30px;border-radius:9px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:11px}
+.streak span.d{background:#fff;color:var(--g700);font-weight:600}
+.mission{display:flex;gap:14px;align-items:center}
+.mission .ico{width:54px;height:54px;border-radius:16px;background:#fff4dc;display:grid;place-items:center;font-size:26px;flex-shrink:0}
+.mission h4{font-size:15px;font-weight:600}
+.mission p{font-size:12.5px;color:var(--mute);margin:2px 0 8px}
+.balc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.balc .card{padding:14px}
+.balc .big{font-size:20px;font-weight:600;margin:6px 0 2px}
+.sight{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
+.sight::-webkit-scrollbar{display:none}
+.sight .card{min-width:128px;padding:12px;text-align:center}
+.sight .card svg{width:62px;height:62px}
+.sight h5{font-size:13px;font-weight:600;margin-top:6px}
+.sight small{font-size:11px;color:var(--mute)}
+
+/* ---------- identify ---------- */
+.cam-view{margin:0 -18px;height:430px;position:relative;background:#cfe0c0 url('assets/balcony.jpg') center/cover;overflow:hidden}
+.cam-view:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 70%,rgba(0,0,0,.35))}
+.frame{position:absolute;left:50%;top:48%;width:210px;height:210px;transform:translate(-50%,-50%)}
+.frame i{position:absolute;width:42px;height:42px;border:4px solid #9cf06b;border-radius:6px}
+.frame i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+.frame i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.frame i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+.frame i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.scanline{position:absolute;left:8px;right:8px;height:2px;background:#9cf06b;box-shadow:0 0 14px #9cf06b;top:10%;animation:scan 1.6s ease-in-out infinite alternate}
+@keyframes scan{to{top:88%}}
+.cam-top{position:absolute;top:14px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;color:#fff;z-index:2}
+.cam-top .round{background:rgba(255,255,255,.22);backdrop-filter:blur(8px);color:#fff;box-shadow:none}
+.modes{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:2}
+.modes button{padding:8px 14px;border-radius:99px;font-size:13px;color:#fff;background:rgba(0,0,0,.28);backdrop-filter:blur(8px)}
+.modes button.on{background:#fff;color:var(--g900);font-weight:600}
+.hint{position:absolute;top:70px;left:0;right:0;text-align:center;color:#fff;font-size:13px;z-index:2;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.shutter{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 0}
+.shutter .snap{width:76px;height:76px;border-radius:50%;border:5px solid var(--g300);background:var(--g600);box-shadow:0 0 0 5px #fff inset}
+.shutter .sm{width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 1px 0 var(--line)}
+.thinking{text-align:center;padding:40px 0;color:var(--mute)}
+.dots{display:inline-flex;gap:6px;margin-bottom:12px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--g500);animation:b .9s infinite alternate}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes b{to{transform:translateY(-8px);opacity:.4}}
+
+/* result */
+.res-hero{margin:0 -18px;height:250px;background:linear-gradient(160deg,#f6e6f0,#e7f3dc);display:grid;place-items:center;position:relative}
+.res-hero svg{width:190px;height:190px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.12))}
+.conf{position:absolute;bottom:14px;left:18px;right:18px;display:flex;justify-content:space-between}
+.res h2{font-size:28px;font-weight:600;letter-spacing:-.02em;margin-top:16px}
+.res .bnname{font-size:18px;color:var(--g700)}
+.res .sci{font-style:italic;color:var(--mute);font-size:13px;margin-top:2px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.facts .card{padding:12px;text-align:center}
+.facts b{display:block;font-size:15px;margin-top:4px}
+.learn{background:#fffaf0;border:1px dashed #efd59a;border-radius:18px;padding:14px;font-size:14px;line-height:1.5}
+.learn b{color:#a0731b}
+.reward{display:flex;align-items:center;gap:10px;margin:14px 0;padding:12px 14px;border-radius:16px;background:var(--g100);color:var(--g700);font-weight:600;font-size:14px}
+.reward .x{margin-left:auto;background:var(--g600);color:#fff;padding:4px 10px;border-radius:99px;font-size:13px}
+
+/* ---------- journal ---------- */
+.prog{display:flex;align-items:center;gap:16px}
+.ring{width:84px;height:84px;flex-shrink:0}
+.tabs{display:flex;gap:6px;margin:16px 0 4px;overflow-x:auto;scrollbar-width:none}
+.tabs button{padding:8px 14px;border-radius:99px;font-size:13px;background:#fff;box-shadow:0 1px 0 var(--line);white-space:nowrap}
+.tabs button.on{background:var(--g900);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.sp{background:#fff;border-radius:18px;padding:10px 6px 12px;text-align:center;box-shadow:0 1px 0 var(--line)}
+.sp svg{width:58px;height:58px}
+.sp h6{font-size:12px;font-weight:600;margin-top:4px;line-height:1.2}
+.sp small{font-size:11px;color:var(--mute)}
+.sp.lock{background:#f1f4ee}
+.sp.lock svg{opacity:.18;filter:grayscale(1)}
+.sp.lock h6{color:#a5ae9f}
+
+/* ---------- missions ---------- */
+.ms{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.ms .ico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:23px;flex-shrink:0}
+.ms h4{font-size:15px;font-weight:600}
+.ms p{font-size:12.5px;color:var(--mute);margin:2px 0 8px;line-height:1.4}
+.curr{font-size:11px;color:var(--sky);background:#eaf2fa;padding:3px 8px;border-radius:99px;display:inline-block;margin-bottom:8px}
+.badges{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:2px 18px;scrollbar-width:none}
+.badge{min-width:86px;text-align:center}
+.badge i{width:66px;height:66px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-style:normal;background:#fff;box-shadow:0 1px 0 var(--line)}
+.badge.got i{background:linear-gradient(135deg,#ffe7a8,#f2b33d);box-shadow:0 8px 16px -8px #f2b33d}
+.badge small{font-size:11px;color:var(--mute)}
+
+/* ---------- doctor ---------- */
+.leaf{margin:0 -18px;height:240px;background:linear-gradient(160deg,#e2f0d5,#cfe3bd);display:grid;place-items:center;position:relative}
+.diag{border-left:4px solid var(--sun)}
+.step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
+.step:last-child{border:0}
+.step b{width:26px;height:26px;border-radius:50%;background:var(--g100);color:var(--g700);display:grid;place-items:center;font-size:12px;flex-shrink:0}
+.shop{display:flex;align-items:center;gap:12px}
+.shop .ph{width:58px;height:58px;border-radius:14px;background:#eef5e8 url('assets/kit.jpg') 62% 70%/360% auto;flex-shrink:0}
+
+/* ---------- teacher ---------- */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpis .card{padding:14px}
+.kpis b{font-size:24px;font-weight:600;display:block;margin-top:4px}
+.kpis small{font-size:11.5px;color:var(--g600)}
+.chart{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:14px}
+.chart div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:11px;color:var(--mute)}
+.chart i{width:100%;border-radius:8px 8px 4px 4px;background:var(--g300)}
+.chart div:last-child i{background:var(--g600)}
+.lb{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.lb:last-child{border:0}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:13px;color:#fff;flex-shrink:0}
+.mapbox{height:150px;border-radius:16px;margin-top:12px;position:relative;overflow:hidden;background:
+ linear-gradient(90deg,transparent 48%,#fff 48% 52%,transparent 52%) 0 0/70px 70px,
+ linear-gradient(0deg,transparent 48%,#fff 48% 52%,transparent 52%) 0 0/70px 70px,#e5eedd}
+.mapbox span{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--g600);border:3px solid #fff;box-shadow:0 0 0 6px rgba(90,143,60,.18)}
+
+.more{display:grid;gap:10px}
+.more button{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border-radius:18px;padding:16px;box-shadow:0 1px 0 var(--line)}
+.more .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.more h4{font-size:15px;font-weight:600}
+.more p{font-size:12.5px;color:var(--mute)}
+.demo-note{font-size:11px;color:var(--mute);text-align:center;margin-top:18px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2 3 9v12h6v-7h6v7h6V9z"/></svg></i>OROSH</div>
+    <h1>Every balcony,<br>a nature lab.</h1>
+    <p>Scan the QR code on an OROSH birdhouse and a child's balcony becomes a science classroom: AI bird and plant ID, a nature journal, weekly missions and a teacher dashboard. No app download needed.</p>
+    <span class="tag">Aethermind 2026 · Edtech · Round 1 static mockup</span>
+    <div class="jump" id="jump"></div>
+  </aside>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="notch"></div>
+      <div class="status"><span>9:41</span><span class="ic">
+        <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="currentColor"/><rect x="23" y="4" width="1.5" height="4" rx=".7" fill="currentColor" opacity=".4"/></svg></span></div>
+
+      <!-- 1 WELCOME -->
+      <section class="view welcome" data-v="welcome">
+        <div class="hero">
+          <div class="scanned"><span class="pill">✓ QR scanned · Birdhouse #DH-0427</span>
+            <div class="lang"><button class="on">EN</button><button class="bn">বাং</button></div></div>
+          <img src="assets/birdhouse.jpg" alt="OROSH birdhouse"><span class="ailabel">AI-generated concept image</span>
+        </div>
+        <h1>Your balcony just became a nature lab.</h1>
+        <div class="bnsub bn">তোমার বারান্দা এখন একটি প্রকৃতি ল্যাব</div>
+        <p>Spot birds, grow your plant and complete science missions. Runs right in your browser, no download needed.</p>
+        <div class="who">
+          <button class="on"><b>🧒</b>Explorer<br><small class="lbl">Age 8–14</small></button>
+          <button><b>👩‍👧</b>Parent</button>
+          <button><b>🧑‍🏫</b>Teacher</button>
+        </div>
+        <button class="btn" onclick="go('home')">Start exploring →</button>
+        <p class="demo-note">Joining via class code? <b style="color:var(--g700)">GULSHAN-6B</b> · Kit contents: birdhouse, Kagoji Lebu tub plant, pollinator hotel, seed tubes</p>
+      </section>
+
+      <!-- 2 HOME -->
+      <section class="view hidden" data-v="home">
+        <div class="top hello"><div><small>Shubho shokal 🌤️</small><h2>Hi, Ayaan!</h2></div>
+          <div class="row"><button class="round" onclick="go('more')">🔔</button></div></div>
+        <div class="xp">
+          <div class="lvl">Level 4 · Junior Naturalist</div>
+          <h4>340 / 500 XP</h4>
+          <div class="bar"><i style="width:68%"></i></div>
+          <div class="lvl">🔥 6-day streak: keep it going!</div>
+          <div class="streak"><span class="d">S</span><span class="d">S</span><span class="d">M</span><span class="d">T</span><span class="d">W</span><span class="d">T</span><span>F</span></div>
+        </div>
+        <div class="sec"><h3>Today's mission</h3><a onclick="go('missions')">All</a></div>
+        <div class="card mission" onclick="go('missions')">
+          <div class="ico">🦋</div>
+          <div class="grow"><h4>Pollination Detective</h4><p>Photograph 2 insects visiting your lemon flowers</p><div class="bar"><i style="width:50%"></i></div></div>
+        </div>
+        <div class="sec"><h3>My balcony</h3><a onclick="go('doctor')">Plant Doctor</a></div>
+        <div class="balc">
+          <div class="card"><span class="lbl">🏠 Birdhouse</span><div class="big">3 visits</div><span class="pill">Today</span></div>
+          <div class="card"><span class="lbl">🍋 Kagoji Lebu</span><div class="big">Water</div><span class="pill" style="background:#fff4dc;color:#a0731b">in 1 day</span></div>
+          <div class="card"><span class="lbl">🐝 Pollinator hotel</span><div class="big">2 guests</div><span class="pill">Ladybug, bee</span></div>
+          <div class="card"><span class="lbl">🌱 Seed tube</span><div class="big">Day 9</div><span class="pill">Aparajita</span></div>
+        </div>
+        <div class="sec"><h3>Recent sightings</h3><a onclick="go('journal')">Journal</a></div>
+        <div class="sight" id="recent"></div>
+      </section>
+
+      <!-- 3 IDENTIFY -->
+      <section class="view hidden" data-v="identify" style="padding-top:0">
+        <div class="cam-view">
+          <div class="cam-top"><button class="round" onclick="go('home')">✕</button><span style="font-weight:600">Identify</span><button class="round">⚡</button></div>
+          <div class="hint">Point at a bird, plant or insect</div>
+          <div class="frame"><i></i><i></i><i></i><i></i><div class="scanline"></div></div>
+          <span class="ailabel" style="bottom:60px">AI-generated image</span><div class="modes"><button class="on">Bird</button><button>Sound</button><button>Plant</button><button>Insect</button></div>
+        </div>
+        <div class="shutter">
+          <button class="sm">🖼️</button>
+          <button class="snap" onclick="identify()" aria-label="Capture"></button>
+          <button class="sm">🎙️</button>
+        </div>
+        <div class="thinking hidden" id="thinking"><div class="dots"><i></i><i></i><i></i></div><div>Identifying with the OROSH Bangladesh species model…</div></div>
+        <p class="demo-note">Tap the shutter to see a sample result.</p>
+      </section>
+
+      <!-- 4 RESULT -->
+      <section class="view hidden res" data-v="result">
+        <div class="res-hero" id="resHero">
+          <div class="conf"><span class="pill" style="background:#fff">✓ 94% match</span><span class="pill" style="background:#fff">📍 Your balcony · 7:12 AM</span></div>
+        </div>
+        <span class="pill" style="margin-top:16px;background:#fde8ef;color:var(--berry)">✨ New species for you!</span>
+        <h2>Purple Sunbird</h2>
+        <div class="bnname bn">বেগুনি মৌটুসি</div>
+        <div class="sci">Cinnyris asiaticus</div>
+        <div class="facts">
+          <div class="card"><span class="lbl">Size</span><b>10 cm</b></div>
+          <div class="card"><span class="lbl">Eats</span><b>Nectar</b></div>
+          <div class="card"><span class="lbl">Weight</span><b>8 g</b></div>
+        </div>
+        <div class="learn"><b>💡 Did you know?</b> Sunbirds hover like tiny helicopters. While drinking nectar from your Rangan and Jaba flowers, they carry pollen from flower to flower, so they help your plants make seeds.</div>
+        <div class="reward">🏅 Added to your Nature Journal <span class="x">+20 XP</span></div>
+        <div class="card" style="margin-bottom:14px"><span class="lbl">🧪 Quick quiz</span><p style="margin:6px 0 10px;font-weight:500">Why can a sunbird fit in your OROSH birdhouse but a crow can't?</p>
+          <div style="display:grid;gap:8px" id="quiz">
+            <button class="btn ghost" style="padding:12px;font-size:14px;justify-content:flex-start" onclick="quiz(this,0)">A. Crows don't like houses</button>
+            <button class="btn ghost" style="padding:12px;font-size:14px;justify-content:flex-start" onclick="quiz(this,1)">B. The 3.2 cm entrance hole is too small for crows</button>
+          </div></div>
+        <button class="btn" onclick="go('journal')">Open my journal</button>
+      </section>
+
+      <!-- 5 JOURNAL -->
+      <section class="view hidden" data-v="journal">
+        <div class="top"><h2>Nature Journal</h2><button class="round">🔍</button></div>
+        <div class="card prog">
+          <svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="#e9f5df" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="#5a8f3c" stroke-width="10" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="183" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" font-size="17" font-weight="600" fill="#1d2419">7/50</text></svg>
+          <div><h4 style="font-size:16px;font-weight:600">Dhaka Balcony Collection</h4><p class="lbl" style="margin-top:4px;line-height:1.4">Collect the 50 most common balcony species in Dhaka. You're ahead of 72% of explorers in Gulshan.</p></div>
+        </div>
+        <div class="tabs"><button class="on">All</button><button>Birds 4</button><button>Insects 2</button><button>Plants 1</button></div>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <!-- 6 MISSIONS -->
+      <section class="view hidden" data-v="missions">
+        <div class="top"><h2>Missions</h2><span class="pill">Week 3</span></div>
+        <div class="card ms"><div class="ico" style="background:#fff4dc">🦋</div><div class="grow"><span class="curr">Science · Pollination</span><h4>Pollination Detective</h4><p>Photograph 2 insects visiting your lemon flowers. Do they carry pollen?</p><div class="bar"><i style="width:50%"></i></div></div></div>
+        <div class="card ms"><div class="ico" style="background:#eaf2fa">🌡️</div><div class="grow"><span class="curr">Science · Weather & Climate</span><h4>Heatwave Helper</h4><p>Fill the clay water bath and log which birds drink on hot days.</p><div class="bar"><i style="width:20%"></i></div></div></div>
+        <div class="card ms"><div class="ico" style="background:#fde8ef">🌱</div><div class="grow"><span class="curr">Science · Plant Life Cycle</span><h4>Seed to Sprout</h4><p>Photograph your Aparajita seedling every 3 days. AI measures its growth.</p><div class="bar"><i style="width:75%"></i></div></div></div>
+        <div class="card ms"><div class="ico" style="background:var(--g100)">🎧</div><div class="grow"><span class="curr">Science · Animal Behaviour</span><h4>Dawn Chorus</h4><p>Record 30 seconds of birdsong at 6 AM. Can AI find 3 species?</p><div class="bar"><i style="width:0%"></i></div></div></div>
+        <div class="sec"><h3>Badges</h3><a>12 more</a></div>
+        <div class="badges">
+          <div class="badge got"><i>🐦</i><small>First Bird</small></div>
+          <div class="badge got"><i>🔥</i><small>Week Streak</small></div>
+          <div class="badge got"><i>🍋</i><small>Green Thumb</small></div>
+          <div class="badge"><i>🐝</i><small>Pollinator Pal</small></div>
+          <div class="badge"><i>🎶</i><small>Song Hunter</small></div>
+        </div>
+      </section>
+
+      <!-- 7 DOCTOR -->
+      <section class="view hidden" data-v="doctor">
+        <div class="top"><button class="round" onclick="go('home')">←</button><h2>AI Plant Doctor</h2><span style="width:40px"></span></div>
+        <div class="leaf">
+          <svg width="170" height="170" viewBox="0 0 120 120"><path d="M60 8C28 30 22 70 60 112 98 70 92 30 60 8z" fill="#7fb35a"/><path d="M60 14v96" stroke="#4d7d33" stroke-width="2.5"/><path d="M60 40l-18-10M60 58l-24-12M60 76l-20-10M60 40l18-10M60 58l24-12M60 76l20-10" stroke="#4d7d33" stroke-width="1.6" fill="none"/><path d="M44 50c6 4 2 10 8 12s4 8 10 6" stroke="#e9e3c6" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M70 72c4-3 8 1 12-2" stroke="#e9e3c6" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+          <div class="conf"><span class="pill" style="background:#fff">🍋 Kagoji Lebu</span><span class="pill" style="background:#fff">Scanned 2 min ago</span></div>
+        </div>
+        <div class="card diag" style="margin-top:16px"><span class="lbl">Diagnosis · 87% confidence</span><h3 style="font-size:19px;margin:4px 0 4px">Citrus leaf miner</h3><p style="font-size:13.5px;color:var(--mute);line-height:1.5">Silvery winding trails are made by tiny larvae tunnelling inside the leaf. Common in Dhaka after the monsoon. Your plant can recover.</p></div>
+        <div class="sec"><h3>Bird-safe treatment</h3></div>
+        <div class="card">
+          <div class="step"><b>1</b><div>Pinch off the 3–4 worst leaves and bin them, not in the pot.</div></div>
+          <div class="step"><b>2</b><div>Spray OROSH neem oil in the evening, every 7 days for 3 weeks. Safe for sunbirds and bees.</div></div>
+          <div class="step"><b>3</b><div>Ladybugs in your pollinator hotel will help eat the larvae.</div></div>
+        </div>
+        <div class="card shop" style="margin-top:12px"><div class="ph"></div><div class="grow"><h4 style="font-size:15px">OROSH Neem Oil Spray</h4><span class="lbl">100 ml · bird-safe · organic</span></div><button class="pill" style="background:var(--g600);color:#fff;padding:9px 14px">৳350 · Add</button></div>
+        <p class="demo-note">🧪 Mission unlocked: "Leaf Lab". Compare a healthy and a sick leaf.</p>
+      </section>
+
+      <!-- 8 MORE -->
+      <section class="view hidden" data-v="more">
+        <div class="top"><h2>More</h2><span></span></div>
+        <div class="more">
+          <button onclick="go('doctor')"><div class="ico" style="background:var(--g100)">🩺</div><div><h4>AI Plant Doctor</h4><p>Snap a sick leaf, get a bird-safe fix</p></div></button>
+          <button onclick="go('teacher')"><div class="ico" style="background:#eaf2fa">🧑‍🏫</div><div><h4>Teacher dashboard</h4><p>Class 6B · Gulshan Model School</p></div></button>
+          <button onclick="go('parent')"><div class="ico" style="background:#fde8ef">👨‍👩‍👧</div><div><h4>Parent report</h4><p>Weekly learning summary for Ayaan</p></div></button>
+          <button onclick="go('welcome')"><div class="ico" style="background:#fff4dc">📦</div><div><h4>My OROSH kit</h4><p>Birdhouse #DH-0427 · Care box due 12 Jan</p></div></button>
+          <button><div class="ico" style="background:#f1f4ee">⭐</div><div><h4>Explorer Plus</h4><p>Sound ID, unlimited Plant Doctor · ৳199/mo</p></div></button>
+        </div>
+      </section>
+
+      <!-- 9 TEACHER -->
+      <section class="view hidden" data-v="teacher">
+        <div class="top"><button class="round" onclick="go('more')">←</button><h2 style="font-size:20px">Class 6B dashboard</h2><span class="pill">32 students</span></div>
+        <div class="kpis">
+          <div class="card"><span class="lbl">Species logged</span><b>146</b><small>▲ 38 this week</small></div>
+          <div class="card"><span class="lbl">Missions done</span><b>81%</b><small>▲ 12% vs last week</small></div>
+          <div class="card"><span class="lbl">Active explorers</span><b>29/32</b><small>3 need a nudge</small></div>
+          <div class="card"><span class="lbl">Quiz score avg</span><b>7.8/10</b><small>▲ from 5.1 pre-test</small></div>
+        </div>
+        <div class="card" style="margin-top:12px"><span class="lbl">Sightings per week</span>
+          <div class="chart">
+            <div><i style="height:30%"></i>W1</div><div><i style="height:48%"></i>W2</div><div><i style="height:44%"></i>W3</div><div><i style="height:66%"></i>W4</div><div><i style="height:90%"></i>W5</div>
+          </div></div>
+        <div class="card" style="margin-top:12px"><span class="lbl">Class biodiversity map · Gulshan</span>
+          <div class="mapbox"><span style="left:18%;top:30%"></span><span style="left:40%;top:62%"></span><span style="left:58%;top:22%"></span><span style="left:74%;top:55%"></span><span style="left:30%;top:78%"></span><span style="left:84%;top:18%"></span></div></div>
+        <div class="sec"><h3>Top explorers</h3><a>Export CSV</a></div>
+        <div class="card" style="padding:6px 16px">
+          <div class="lb"><div class="av" style="background:var(--g600)">NR</div><div class="grow">Nabila R.<br><span class="lbl">14 species · 9 missions</span></div><b>620 XP</b></div>
+          <div class="lb"><div class="av" style="background:var(--sky)">AH</div><div class="grow">Ayaan H.<br><span class="lbl">7 species · 6 missions</span></div><b>340 XP</b></div>
+          <div class="lb"><div class="av" style="background:var(--berry)">TS</div><div class="grow">Tasnim S.<br><span class="lbl">6 species · 6 missions</span></div><b>310 XP</b></div>
+        </div>
+      </section>
+
+      <!-- 10 PARENT -->
+      <section class="view hidden" data-v="parent">
+        <div class="top"><button class="round" onclick="go('more')">←</button><h2 style="font-size:20px">Ayaan's week</h2><span class="pill">Nov 29 – Dec 5</span></div>
+        <div class="card"><span class="lbl">Outdoor learning time</span><div style="font-size:30px;font-weight:600;margin:4px 0">2h 40m</div><div class="bar"><i style="width:80%"></i></div><p class="lbl" style="margin-top:8px">Goal 3h/week · instead of 2h 40m of extra screen scrolling</p></div>
+        <div class="sec"><h3>What Ayaan learned</h3></div>
+        <div class="card">
+          <div class="step"><b>🐦</b><div>Identified the <b>Purple Sunbird</b> and explained how it pollinates flowers</div></div>
+          <div class="step"><b>🌱</b><div>Recorded 9 days of seedling growth, a real data-collection skill</div></div>
+          <div class="step"><b>🩺</b><div>Diagnosed leaf miner on the lemon plant and treated it without chemicals</div></div>
+        </div>
+        <div class="card" style="margin-top:12px;background:var(--g100);box-shadow:none"><span class="lbl">Try together this weekend</span><p style="margin-top:6px;font-weight:500">🎧 Dawn Chorus: wake up at 6 AM and record birdsong together.</p></div>
+      </section>
+
+      <nav class="nav hidden" id="nav">
+        <button data-n="home" onclick="go('home')" aria-label="Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v11h6v-6h6v6h6V10z"/></svg></button>
+        <button data-n="journal" onclick="go('journal')" aria-label="Journal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 8h8M8 12h6"/></svg></button>
+        <button class="cam" data-n="identify" onclick="go('identify')" aria-label="Identify"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><circle cx="12" cy="12" r="3.5"/></svg></button>
+        <button data-n="missions" onclick="go('missions')" aria-label="Missions"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></button>
+        <button data-n="more" onclick="go('more')" aria-label="More"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Static mockup only: all data below is sample data. No backend, no AI calls. */
+function bird(c1,c2,beak){ // simple stylised bird illustration
+  return `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="88" rx="26" ry="4" fill="#000" opacity=".07"/>
+  <path d="M30 60 L10 74 L16 62 Z" fill="${c2}"/>
+  <ellipse cx="48" cy="58" rx="24" ry="17" fill="${c1}"/>
+  <path d="M38 56c8 10 22 10 30 0-6 14-24 16-30 0z" fill="${c2}" opacity=".55"/>
+  <circle cx="68" cy="40" r="13" fill="${c1}"/>
+  <path d="M79 38 L${beak} 43 L79 44 Z" fill="#3a2f28"/>
+  <circle cx="71" cy="37" r="2.6" fill="#1a1a1a"/><circle cx="71.8" cy="36.2" r=".9" fill="#fff"/>
+  <path d="M44 74 L42 84 M54 74 L56 84" stroke="#6b5a4a" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+}
+function bug(c){return `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="86" rx="22" ry="4" fill="#000" opacity=".07"/><path d="M50 50C30 20 10 30 18 50s24 12 32 0z" fill="${c}"/><path d="M50 50C70 20 90 30 82 50s-24 12-32 0z" fill="${c}"/><path d="M50 52C34 60 30 80 42 76s8-14 8-24zM50 52c16 8 20 28 8 24s-8-14-8-24z" fill="${c}" opacity=".75"/><ellipse cx="50" cy="56" rx="3.5" ry="16" fill="#2b2b2b"/><path d="M48 40 42 28M52 40 58 28" stroke="#2b2b2b" stroke-width="1.6"/><circle cx="34" cy="42" r="4" fill="#fff" opacity=".7"/><circle cx="66" cy="42" r="4" fill="#fff" opacity=".7"/></svg>`;}
+function plant(){return `<svg viewBox="0 0 100 100"><path d="M34 70h32l-4 18H38z" fill="#c9774a"/><path d="M50 70V40" stroke="#4d7d33" stroke-width="3"/><path d="M50 50C34 48 30 34 32 28c10 2 18 10 18 22zM50 44c14-2 20-14 18-22-10 2-18 10-18 22z" fill="#7fb35a"/><circle cx="40" cy="36" r="5" fill="#e3d24a"/><circle cx="62" cy="30" r="5" fill="#e3d24a"/></svg>`;}
+
+const species=[
+ {n:'Purple Sunbird',b:'বেগুনি মৌটুসি',s:bird('#3b2f6b','#6a4fb0',97),t:'Today'},
+ {n:'Red-vented Bulbul',b:'বুলবুলি',s:bird('#5b4a3e','#c0392b',90),t:'Yesterday'},
+ {n:'Common Tailorbird',b:'টুনটুনি',s:bird('#8fb35a','#d9a066',95),t:'Dec 2'},
+ {n:'Oriental Magpie-Robin',b:'দোয়েল',s:bird('#222','#f2f2f2',92),t:'Nov 30'},
+ {n:'Plain Tiger',b:'প্রজাপতি',s:bug('#e8913a'),t:'Nov 29'},
+ {n:'Ladybug',b:'লেডিবাগ',s:bug('#d43c2f'),t:'Nov 28'},
+ {n:'Kagoji Lebu',b:'কাগজি লেবু',s:plant(),t:'Nov 26'},
+];
+const locked=[['House Sparrow',bird('#8a6b4e','#c9a27c',90)],['Oriental White-eye',bird('#a8c43c','#fff',92)],['Common Myna',bird('#4a3a30','#e8c13a',91)],['Spotted Dove',bird('#b59a86','#7a6050',89)],['Lemon Butterfly',bug('#e8d84a')]];
+
+document.getElementById('recent').innerHTML=species.slice(0,5).map(x=>`<div class="card">${x.s}<h5>${x.n}</h5><small class="bn">${x.b} · ${x.t}</small></div>`).join('');
+document.getElementById('grid').innerHTML=species.map(x=>`<div class="sp">${x.s}<h6>${x.n}</h6><small class="bn">${x.b}</small></div>`).join('')+locked.map(x=>`<div class="sp lock">${x[1]}<h6>???</h6><small>Not found yet</small></div>`).join('');
+document.getElementById('resHero').insertAdjacentHTML('afterbegin',species[0].s);
+
+const screens=[['welcome','QR scan landing'],['home','Explorer home'],['identify','AI Identify (camera)'],['result','Species result + quiz'],['journal','Nature Journal'],['missions','Missions & badges'],['doctor','AI Plant Doctor'],['teacher','Teacher dashboard'],['parent','Parent report']];
+document.getElementById('jump').innerHTML=screens.map((s,i)=>`<button data-j="${s[0]}" onclick="go('${s[0]}')"><span>${i+1}</span>${s[1]}</button>`).join('');
+
+const navMap={home:'home',journal:'journal',identify:'identify',result:'identify',missions:'missions',more:'more',doctor:'more',teacher:'more',parent:'more'};
+function go(v){
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('hidden',e.dataset.v!==v));
+  const cur=document.querySelector(`.view[data-v="${v}"]`); cur.scrollTop=0; cur.style.animation='none'; cur.offsetHeight; cur.style.animation='';
+  document.getElementById('nav').classList.toggle('hidden',v==='welcome'||v==='identify');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.n===navMap[v]));
+  document.querySelectorAll('.jump button').forEach(b=>b.classList.toggle('on',b.dataset.j===v));
+  history.replaceState(null,'','#'+v);
+}
+function identify(){
+  const t=document.getElementById('thinking'); t.classList.remove('hidden');
+  setTimeout(()=>{t.classList.add('hidden');go('result')},1300);
+}
+function quiz(el,ok){
+  el.style.background=ok?'var(--g100)':'#fdecec'; el.style.color=ok?'var(--g700)':'#b23b3b';
+  el.textContent=(ok?'✓ Correct! ':'✗ Not quite. ')+el.textContent.slice(3);
+}
+document.querySelectorAll('.modes button,.tabs button,.who button,.lang button').forEach(b=>b.addEventListener('click',()=>{[...b.parentNode.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+go((location.hash||'#welcome').slice(1).replace(/[^a-z]/g,'')||'welcome');
+</script>
+</body>
+</html>
