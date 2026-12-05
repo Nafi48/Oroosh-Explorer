@@ -1,7 +1,7 @@
 # OROSH Explorer: Every balcony, a nature lab
 
 > **Aethermind 2026 · Category: Edtech · Primary SDG Target 4.7**
-> Team: [Team name] · Members: [Name 1], [Name 2], [Name 3], [Name 4]
+> Team: Gatiz · Members: Shad, Nafi, Naima, Mursaleen
 
 OROSH is a balcony birdhouse kit that opens an AI-powered nature-learning app. A child scans the QR code on the birdhouse, and the **OROSH Explorer** web app opens in the browser with no download. From there the child can:
 
@@ -17,8 +17,10 @@ This repository currently contains **only a static frontend mockup and documenta
 
 | Item | Link |
 |---|---|
-| Live mockup | [paste your Netlify / Vercel / GitHub Pages URL] |
+| Code repository | https://github.com/Nafi48/Oroosh-Explorer |
+| Live mockup | https://nafi48.github.io/Oroosh-Explorer/ |
 | Pitch deck (PDF) | [paste Google Drive link] |
+| Budget & financial model | https://docs.google.com/spreadsheets/d/1S6PdQSTacMfUH1webSJ1VcW1dZ8BtyGINQ3JGRXR2K8/edit?usp=sharing |
 | Video pitch | [paste YouTube link] |
 
 ### Mockup screens
@@ -53,4 +55,4 @@ Open `index.html` in a browser. No build step is needed.
 - **Planned open-source / data (build phase):** BirdNET, ONNX Runtime, iNaturalist open-licensed research-grade observations, PlantVillage dataset. Exact licences will be listed here when they are added.
 
 ## License
-[MIT](LICENSE) © 2026 [Team name]
+[MIT](LICENSE) © 2026 Gatiz
